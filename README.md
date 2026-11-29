@@ -35,10 +35,10 @@ wrist view, joints, model badge). Settings: 2 Euler steps, video guidance 1.0
 |---|---|
 | "Pick up the black cube and put it in the orange box." | success ([video](docs/videos/black-cube-into-box.mp4)) |
 | "Pick up the yellow cube and put it in the orange box." | success ([video](docs/videos/yellow-cube-into-box.mp4)) |
-| "Pick up the black cube from orange box" | attempt: reaches into the box, the cube is not lifted out ([video](docs/videos/black-cube-out-of-box.mp4)) |
-| "Pick up the yellow cube from orange box" | attempt: closes on the cube inside the box, not carried out by the end ([video](docs/videos/yellow-cube-out-of-box.mp4)) |
+| "Pick up the black cube from orange box" | success on a later run; the video shows an earlier attempt that reaches into the box without lifting the cube ([video](docs/videos/black-cube-out-of-box.mp4)) |
+| "Pick up the yellow cube from orange box" | success on a later run; the video shows an earlier attempt that closes on the cube inside the box ([video](docs/videos/yellow-cube-out-of-box.mp4)) |
 
-These are single runs, not a success rate.
+All four tasks succeeded at least once (the take-out successes came after the camera fix and are not recorded yet). These are individual runs, not a success rate.
 
 ## Measured on Thor
 
@@ -150,7 +150,7 @@ $PRAXIS_DIR/.venv-client/bin/python tests/test_device_cam.py /dev/v4l/by-path/..
 ## Notes and known issues
 
 - **Zero-shot.** The checkpoint never saw this table, light or camera
-  placement. Expect some tasks to work and others not; cube placement matters.
+  placement. Expect variance between runs: the take-out tasks failed first and succeeded later. Cube placement matters.
   Short imperative prompts work best ("Pick up the X and put it in the Y.").
 - **Shaking with `FAST=1`.** 2 steps without video guidance gives rougher
   targets than the default preset. The server also offers per-session

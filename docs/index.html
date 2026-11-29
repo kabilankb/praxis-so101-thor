@@ -155,7 +155,7 @@
     <h2>Demos</h2>
     <p class="sub">Zero-shot runs on our table, recorded from the client dashboard: exterior view,
       wrist view, joints and the model badge. Settings: 2 Euler steps, video guidance 1.0,
-      periodic chunked schedule. Single runs, not a success rate.</p>
+      periodic chunked schedule. All four tasks succeeded at least once; individual runs, not a success rate.</p>
     <div class="videos">
       <article class="card">
         <video src="videos/black-cube-into-box.mp4" poster="img/black-cube-into-box.jpg" controls preload="none" playsinline muted></video>
@@ -177,16 +177,16 @@
         <video src="videos/black-cube-out-of-box.mp4" poster="img/black-cube-out-of-box.jpg" controls preload="none" playsinline muted></video>
         <div class="body">
           <p class="prompt">"Pick up the black cube from orange box"</p>
-          <span class="badge try">Attempt</span>
-          <p class="note">The arm reaches into the box; the cube is not lifted out. 59 s.</p>
+          <span class="badge ok">Success on a later run</span>
+          <p class="note">This clip is an earlier attempt: the arm reaches into the box but does not lift the cube out. A later run succeeded (not recorded). 59 s.</p>
         </div>
       </article>
       <article class="card">
         <video src="videos/yellow-cube-out-of-box.mp4" poster="img/yellow-cube-out-of-box.jpg" controls preload="none" playsinline muted></video>
         <div class="body">
           <p class="prompt">"Pick up the yellow cube from orange box"</p>
-          <span class="badge try">Attempt</span>
-          <p class="note">The gripper closes on the cube inside the box; it is not carried out by the end. 33 s.</p>
+          <span class="badge ok">Success on a later run</span>
+          <p class="note">This clip is an earlier attempt: the gripper closes on the cube inside the box. A later run succeeded (not recorded). 33 s.</p>
         </div>
       </article>
     </div>
@@ -260,7 +260,7 @@ FAST=1 GRIP_CLOSED=&lt;closed&gt; GRIP_OPEN=&lt;open&gt; ./scripts/run_so101.sh 
     <h2>Lessons from the bench</h2>
     <ul class="notes">
       <li><b>Zero-shot means variance.</b> The checkpoint never saw this table, light or camera placement.
-        Putting a cube into the box worked for two objects; taking one out did not, yet.</li>
+        Taking a cube out of the box failed at first and succeeded on later runs; putting cubes in worked for both objects.</li>
       <li><b>Speed vs. smoothness.</b> <code>FAST=1</code> gives continuous motion but rougher targets than the
         default preset. The server also offers Savitzky-Golay smoothing and real-time chunking per session.</li>
       <li><b>USB matters.</b> A wrist camera behind two chained hubs dropped off the bus whenever the arm moved, and
