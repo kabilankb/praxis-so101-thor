@@ -236,12 +236,26 @@
       its overhead and wrist cameras and LeRobot-style joint readings over the same websocket
       session, and shows the same dashboard. Every call's real round trip is charged to the sim
       clock, so the simulated arm waits for the Thor just like the real one.</p>
-    <figure class="card" style="margin:0 0 20px">
+    <div class="videos" style="margin-bottom:20px">
+      <article class="card">
+        <video src="videos/sim-cardboard-box-into-bin.mp4" poster="img/sim-cardboard-box-into-bin.jpg" controls preload="none" playsinline muted loop style="aspect-ratio:948/532"></video>
+        <div class="body">
+          <p class="prompt">"Place the cardboard box in the plastic bin." (Isaac Sim)</p>
+          <span class="badge ok">Bench success</span>
+          <p class="note">Praxis-1 on the Thor picks up the box and carries it over the bin. Screen recording of the
+            Isaac Sim viewport at 8x speed (the sim ran at ~0.25x wall clock, so this is ~2x sim time); the pauses
+            are the arm holding while the Thor computes the next chunk. 102.7 s of sim time, 20 chunks.
+            The bench's bin check is an XY test (object centre over the bin for 3 s), so the episode ended with
+            the box still in the gripper.</p>
+        </div>
+      </article>
+      <figure class="card" style="margin:0">
       <img src="img/sim-bench-views.jpg" width="832" height="312" style="display:block;width:100%;height:auto"
            alt="Isaac Sim views sent to Praxis: overhead view of the SO-101 reaching the tin, and the wrist view with the open jaws over the Altoids tin">
       <div class="body"><p class="note" style="margin:0">What the model sees in sim: exterior (overhead camera) and wrist view,
         as the arm reaches the Altoids tin.</p></div>
     </figure>
+    </div>
     <div class="flow" style="margin-bottom:20px">
       <div class="step"><span class="n">1</span><h3>Sim observes</h3>
         <p>Isaac Lab renders both cameras; sim joints map to LeRobot degrees with the real-arm calibration.</p></div>
@@ -250,7 +264,7 @@
       <div class="step"><span class="n">3</span><h3>Sim acts</h3>
         <p>Rows play at 30 Hz; the arm holds while the next call is in flight, on the sim clock.</p></div>
       <div class="step"><span class="n">4</span><h3>Bench scores</h3>
-        <p>Success when the target sits in the bin for 3 s; timeout otherwise. Time to success is logged.</p></div>
+        <p>Success when the target's centre stays over the bin for 3 s (the bench's XY test; release is not checked). Time to success is logged.</p></div>
     </div>
 
     <h3 class="code-h">How long does a task need?</h3>
@@ -264,7 +278,7 @@
           <tr><td>yellow screwdriver</td><td>25.8 s</td><td>44.0 s</td></tr>
           <tr><td>cooking spoon</td><td>timeout</td><td>44.3 s</td></tr>
           <tr><td>sponge</td><td>timeout</td><td>49.2 s</td></tr>
-          <tr><td>cardboard box</td><td>timeout</td><td>50.4 s <span style="color:var(--muted)">(28.4 s on a later run)</span></td></tr>
+          <tr><td>cardboard box</td><td>timeout</td><td>50.4 s <span style="color:var(--muted)">(28.4 s and 102.7 s on later runs)</span></td></tr>
           <tr><td>pink eraser</td><td>timeout</td><td>101.8 s</td></tr>
           <tr><td>altoids container</td><td>timeout</td><td>113.3 s</td></tr>
           <tr><td>flower pot</td><td>never lifted</td><td>never lifted</td></tr>
@@ -283,7 +297,7 @@
         lifted, even with ~50 s of motion each.</li>
       <li><b>Run it.</b> The adapter, launcher, task list and raw results are in
         <a href="https://github.com/kabilankb/praxis-so101-thor/tree/main/sim"><code>sim/</code></a>.
-        Single runs per object, not a success rate.</li>
+        Single runs per object, not a success rate. Success is the bench's XY test: the object over the bin for 3 s, whether or not it was released.</li>
     </ul>
 <pre><span class="c"># Thor: ./scripts/serve_so101.sh    laptop:</span>
 BENCH_DIR=~/so101_bench_lab3 VENDOR=~/vendor_praxis THOR=&lt;thor-ip&gt; \

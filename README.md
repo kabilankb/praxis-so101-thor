@@ -65,6 +65,8 @@ to the sim clock. Across 10 bench objects, the default preset succeeded on
 1/10 with a 60 s timeout and 7/10 with 180 s; successes took 35-113 s
 (median 49 s), so use about 150 s. Details, code and results: [`sim/`](sim/).
 
+<p align="center"><img src="docs/img/sim-cardboard-box-into-bin.gif" width="480" alt="Praxis-1 on Thor moving the cardboard box over the bin in Isaac Sim"><br><i>Isaac Sim, 12x speed: the box carried over the bin (the bench's XY success test).</i></p>
+
 ## Setup
 
 Everything runs on the Thor, with the arm and the cameras plugged into it. The

@@ -1,5 +1,8 @@
 # Sim bench: Praxis-1 on Thor driving a simulated SO-101
 
+<p align="center"><img src="../docs/img/sim-cardboard-box-into-bin.gif" width="480" alt="Praxis-1 on Thor moving the cardboard box over the bin in Isaac Sim"></p>
+<p align="center"><i>"Place the cardboard box in the plastic bin": Isaac Sim viewport at 12x speed. Bench success (box over the bin for 3 s; still in the gripper when the episode ended).</i></p>
+
 Hardware in the loop: the Praxis-1 server runs on the Jetson AGX Thor exactly
 as for the real arm, and the robot, cameras and scene come from the
 SO-101 Bench pick-and-place task in Isaac Lab 3 (Isaac Sim 6.0) on a laptop.
@@ -13,7 +16,7 @@ client, and shows the same dashboard on `:8780`.
 | Views | `image.exterior` from the overhead camera, `image.wrist` from the wrist camera, 640x480 fitted to 416 px |
 | State | LeRobot `use_degrees` readings, mapped from sim joints with the bench's real-arm calibration |
 | Latency | `realtime`: every call's wall round trip is charged to the sim clock, so the arm holds while the Thor computes, as on the real arm |
-| Success | the bench's check: target object in the bin, held for 3 s |
+| Success | the bench's check: the target's centre inside the bin's XY footprint for 3 s (release is not checked) |
 
 ## Files
 
@@ -40,7 +43,7 @@ included here. The adapter needs Runway's `demo/so101/so101_client.py`
 | yellow screwdriver | **25.8 s** | 44.0 s |
 | cooking spoon | timeout | 44.3 s |
 | sponge | timeout | 49.2 s |
-| cardboard box | timeout | 50.4 s (28.4 s on a later single run) |
+| cardboard box | timeout | 50.4 s (28.4 s and 102.7 s on later single runs) |
 | pink eraser | timeout | 101.8 s |
 | altoids container | timeout | 113.3 s |
 | flower pot | never lifted | never lifted |
