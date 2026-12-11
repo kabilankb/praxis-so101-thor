@@ -1,0 +1,17 @@
+{
+ "episodes": 10,
+ "successes": 1,
+ "timeout_s": 60.0,
+ "latency_mode": "realtime",
+ "session": {},
+ "time_to_success_s": [
+  25.83
+ ],
+ "time_to_success_max_s": 25.83,
+ "suggested_timeout_s": 35.3,
+ "chunk_rtt_ms_p50": 4378.7,
+ "chunk_rtt_ms_p90": 5040.3,
+ "chunk_rtt_ms_max": 10309.039089,
+ "chunks": 106,
+ "session_open_s_max": 0.03
+}

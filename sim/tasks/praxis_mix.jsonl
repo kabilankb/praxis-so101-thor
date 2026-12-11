@@ -1,0 +1,10 @@
+{"objects": ["cardboard box"], "ood_key": "seen", "trial_id": 0, "n_objects": 1, "task_family": "bin", "instruction": "Place the cardboard box in the plastic bin", "target": "cardboard box"}
+{"objects": ["altoids container"], "ood_key": "seen", "trial_id": 1, "n_objects": 1, "task_family": "bin", "instruction": "Place the altoids container in the plastic bin", "target": "altoids container"}
+{"objects": ["flower pot"], "ood_key": "seen", "trial_id": 2, "n_objects": 1, "task_family": "bin", "instruction": "Place the flower pot in the plastic bin", "target": "flower pot"}
+{"objects": ["cooking spoon"], "ood_key": "seen", "trial_id": 3, "n_objects": 1, "task_family": "bin", "instruction": "Place the cooking spoon in the plastic bin", "target": "cooking spoon"}
+{"objects": ["yellow toy car"], "ood_key": "seen", "trial_id": 4, "n_objects": 1, "task_family": "bin", "instruction": "Place the yellow toy car in the plastic bin", "target": "yellow toy car"}
+{"objects": ["pink eraser"], "ood_key": "seen", "trial_id": 5, "n_objects": 1, "task_family": "bin", "instruction": "Place the pink eraser in the plastic bin", "target": "pink eraser"}
+{"objects": ["black tape"], "ood_key": "seen", "trial_id": 6, "n_objects": 1, "task_family": "bin", "instruction": "Place the black tape in the plastic bin", "target": "black tape"}
+{"objects": ["yellow screwdriver"], "ood_key": "seen", "trial_id": 7, "n_objects": 1, "task_family": "bin", "instruction": "Place the yellow screwdriver in the plastic bin", "target": "yellow screwdriver"}
+{"objects": ["red pen"], "ood_key": "unseen", "trial_id": 8, "n_objects": 1, "task_family": "bin", "instruction": "Place the red pen in the plastic bin", "target": "red pen"}
+{"objects": ["sponge"], "ood_key": "unseen", "trial_id": 9, "n_objects": 1, "task_family": "bin", "instruction": "Place the sponge in the plastic bin", "target": "sponge"}

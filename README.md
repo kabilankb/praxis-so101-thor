@@ -57,6 +57,14 @@ Tested with: JetPack 7.0 (L4T R38.1), CUDA 13.0, praxis-1-oss `2042edf`,
 torch 2.13.0+cu130, flash-attn-4 4.0.0b37, quack-kernels 0.6.5,
 flashinfer 0.6.18.post1, LeRobot 0.7.0, Positronic 0.4.6.
 
+## Sim bench: hardware in the loop
+
+The same Thor server also drives a simulated SO-101 in the SO-101 Bench
+pick-and-place task (Isaac Lab 3) on a laptop, with real Thor latency charged
+to the sim clock. Across 10 bench objects, the default preset succeeded on
+1/10 with a 60 s timeout and 7/10 with 180 s; successes took 35-113 s
+(median 49 s), so use about 150 s. Details, code and results: [`sim/`](sim/).
+
 ## Setup
 
 Everything runs on the Thor, with the arm and the cameras plugged into it. The
