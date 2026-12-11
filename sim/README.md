@@ -18,6 +18,16 @@ client, and shows the same dashboard on `:8780`.
 | Latency | `realtime`: every call's wall round trip is charged to the sim clock, so the arm holds while the Thor computes, as on the real arm |
 | Success | the bench's check: the target's centre inside the bin's XY footprint for 3 s (release is not checked) |
 
+## Clips (Isaac Sim viewport left, exterior view sent to Praxis right, 12x speed)
+
+| Yellow toy car (28.3 s) | Cooking spoon (59.6 s) | Yellow screwdriver (58.8 s) |
+|---|---|---|
+| <img src="../docs/img/sim-yellow-toy-car-into-bin.gif" width="300"> | <img src="../docs/img/sim-cooking-spoon-into-bin.gif" width="300"> | <img src="../docs/img/sim-yellow-screwdriver-into-bin.gif" width="300"> |
+
+Each object is lifted and carried over the bin (bench success). Times are sim
+time to success, excluding the 3 s hold check. These recordings are single
+runs on top of the table below; a sponge recording run timed out this time.
+
 ## Files
 
 | File | What it is |
