@@ -1,0 +1,4 @@
+{"objects": ["yellow toy car"], "ood_key": "seen", "trial_id": 4, "n_objects": 1, "task_family": "bin", "instruction": "Place the yellow toy car in the plastic bin", "target": "yellow toy car"}
+{"objects": ["cooking spoon"], "ood_key": "seen", "trial_id": 3, "n_objects": 1, "task_family": "bin", "instruction": "Place the cooking spoon in the plastic bin", "target": "cooking spoon"}
+{"objects": ["yellow screwdriver"], "ood_key": "seen", "trial_id": 7, "n_objects": 1, "task_family": "bin", "instruction": "Place the yellow screwdriver in the plastic bin", "target": "yellow screwdriver"}
+{"objects": ["cardboard box"], "ood_key": "seen", "trial_id": 0, "n_objects": 1, "task_family": "bin", "instruction": "Place the cardboard box in the plastic bin", "target": "cardboard box"}

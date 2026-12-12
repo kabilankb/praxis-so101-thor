@@ -385,6 +385,8 @@ class PraxisRemotePolicy:
             if self.ui is not None:
                 for view, frame in frames.items():
                     self.ui.publish(view, frame)
+                # the joints panel, as the real client fills it (LeRobot degrees, gripper 0..100)
+                self.ui.update(state=[round(float(x), 1) for x in reading])
                 typed = self.ui.get_prompt()
                 if typed != self.lang_instruction:  # a prompt typed on the page goes with the next request
                     print(f"[praxis] prompt from the dashboard: {typed!r}", flush=True)
